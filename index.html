@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afterlife Cloud | Operations</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="auth-container" class="auth-wrapper">
+    <div class="auth-card fade-in">
+
+        <div class="brand-large">AFTERLIFE <span class="gold">CLOUD</span></div>
+        <h2 id="auth-title">Create your account</h2>
+        <p id="auth-subtitle">Securely manage your estate and legacy.</p>
+
+        <!-- STEP INDICATOR -->
+        <div class="auth-steps" id="step-bar">
+            <div class="step active" id="step-1-ind">Account</div>
+            <div class="step" id="step-2-ind">Email</div>
+            <div class="step" id="step-3-ind">Phone</div>
+            <div class="step" id="step-4-ind">Identity</div>
+        </div>
+
+        <form id="auth-form">
+
+            <!-- STEP 1 ACCOUNT -->
+            <div class="auth-step" id="step-1">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="auth-email" required placeholder="name@example.com">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••">
+                </div>
+
+                <button type="button" id="go-step-2" class="btn-gold-full">Create Account</button>
+
+                <p style="text-align:center;margin-top:10px;">
+                    Already have an account?
+                    <a href="#" id="toggle-login">Login</a>
+                </p>
+            </div>
+
+            <!-- STEP 2 EMAIL -->
+            <div class="auth-step hidden" id="step-2">
+                <h3>📧 Verify Email</h3>
+                <p>We sent a verification link to your email.</p>
+                <button type="button" id="verify-email-btn" class="btn-gold-full">I Verified Email</button>
+            </div>
+
+            <!-- STEP 3 PHONE -->
+            <div class="auth-step hidden" id="step-3">
+                <h3>📱 Phone Verification</h3>
+                <input id="phone-input" placeholder="Enter phone number">
+                <button type="button" id="send-otp" class="btn-small">Send OTP</button>
+
+                <input id="otp-input" placeholder="Enter OTP" style="margin-top:10px;">
+                <button type="button" id="verify-otp" class="btn-gold-full">Verify OTP</button>
+            </div>
+
+            <!-- STEP 4 IDENTITY -->
+            <div class="auth-step hidden" id="step-4">
+                <h3>🪪 Identity Verification</h3>
+
+                <select id="id-type">
+                    <option>PAN Card</option>
+                    <option>Passport</option>
+                    <option>Driving License</option>
+                </select>
+
+                <input type="file" id="id-upload" style="margin-top:10px;">
+
+                <label style="display:flex;gap:10px;margin-top:10px;">
+                    <input type="checkbox" id="consent-check">
+                    I agree to secure data sharing
+                </label>
+
+                <button type="submit" id="finish-kyc" class="btn-gold-full">Finish & Enter App</button>
+            </div>
+
+            <!-- LOGIN MODE -->
+            <div class="auth-step hidden" id="login-step">
+                <h3>Welcome back 👋</h3>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password">
+                </div>
+
+                <button type="button" id="login-btn" class="btn-gold-full">Login</button>
+
+                <p style="text-align:center;margin-top:10px;">
+                    New user? <a href="#" id="back-register">Create account</a>
+                </p>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+
+    <div id="app-wrapper" class="app-wrapper hidden">
+       <aside class="sidebar">
+    <div class="brand">AFTERLIFE <span class="gold">CLOUD</span></div>
+    
+    <nav class="side-nav scrollable">
+        <a href="#" class="nav-item active" data-page="Dashboard"><span>🏠</span> Dashboard</a>
+        <a href="#" class="nav-item" data-page="DeathCert"><span>📄</span> Death Certificate</a>
+        <a href="#" class="nav-item" data-page="Financial"><span>🏦</span> Financial Accounts</a>
+        <a href="#" class="nav-item" data-page="Property"><span>🏠</span> Property & Assets</a>
+        <a href="#" class="nav-item" data-page="Loans"><span>🧾</span> Loans & Liabilities</a>
+        <a href="#" class="nav-item" data-page="Insurance"><span>🛡</span> Insurance Claims</a>
+        <a href="#" class="nav-item" data-page="Digital"><span>💻</span> Digital Accounts</a>
+        <a href="#" class="nav-item" data-page="GovNotify"><span>🏛</span> Gov Notifications</a>
+        <a href="#" class="nav-item" data-page="LegalTasks">⚖ Legal & Probate</a>
+        <a href="#" class="nav-item" data-page="Tracker"><span>📊</span> Progress Tracker</a>
+        <a href="#" class="nav-item" data-page="Vault"><span>📁</span> Document Vault</a>
+        <a href="#" class="nav-item" data-page="Family"><span>👨‍👩‍👧</span> Family Access</a>
+        <a href="#" class="nav-item" data-page="Support"><span>🆘</span> Support</a>
+    </nav>
+
+    <div class="case-meta">
+        <p><strong>Case:</strong> #8821</p>
+        <p><strong>Lead:</strong> Jane Doe</p>
+        <button id="logout-btn" class="btn-logout"
+            style="margin-top: 15px; width: 100%; padding: 8px; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #94a3b8; border-radius: 8px; cursor: pointer; font-size: 0.8rem;">
+            Log Out
+        </button>
+    </div>
+    </aside>
+
+        <main class="main-content" id="view-port">
+            </main>
+    </div>
+
+<div id="toast-container" class="toast-container"></div>
+    <script src="main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>
